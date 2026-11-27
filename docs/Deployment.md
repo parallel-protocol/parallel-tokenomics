@@ -12,6 +12,7 @@ AccessRoleManager, bridgeable tokens, ...) are documented in their respective re
 | sPRL1                 | [0xeAd729472f82E5eC2FF4e691d67633077C1B5901](https://etherscan.io/address/0xeAd729472f82E5eC2FF4e691d67633077C1B5901) |
 | sPRL2 (legacy, Aura)  | [0xe8a2d848fe656e34a6caa35f375b42979e322135](https://etherscan.io/address/0xe8a2d848fe656e34a6caa35f375b42979e322135) |
 | sPRL2V2               | [0xa13BFA24b189271Ac00b148BE565D609AC847A4B](https://etherscan.io/address/0xa13BFA24b189271Ac00b148BE565D609AC847A4B) |
+| sPRL2V3               | [0x01a39e8cacE754F9609Ce823526f2670cbA53534](https://etherscan.io/address/0x01a39e8cacE754F9609Ce823526f2670cbA53534) |
 | sPRL2Migrator         | [0x2fE66473D35a98131e1D08ff519378AD62DbBbEF](https://etherscan.io/address/0x2fE66473D35a98131e1D08ff519378AD62DbBbEF) |
 | SideChainFeeCollector | [0xbEf8dD3E729a081855Ae7A5FcC5b6373f75d1ba9](https://etherscan.io/address/0xbEf8dD3E729a081855Ae7A5FcC5b6373f75d1ba9) |
 
@@ -21,6 +22,7 @@ AccessRoleManager, bridgeable tokens, ...) are documented in their respective re
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | sPRL1                   | [0x01fA35fDE0E813e2D6687660a74A313d8D922E48](https://basescan.org/address/0x01fA35fDE0E813e2D6687660a74A313d8D922E48) |
 | sPRL2V2                 | [0xB22f5eDbc62adCC093307025B8fdf75a0aa00e24](https://basescan.org/address/0xB22f5eDbc62adCC093307025B8fdf75a0aa00e24) |
+| sPRL2V3                 | [0xcbda8d83a5BC4fBf2bf939CaB3Cdb11dB8D31c52](https://basescan.org/address/0xcbda8d83a5BC4fBf2bf939CaB3Cdb11dB8D31c52) |
 | RewardMerkleDistributor | [0x13E867f55043302925971e88aB8faB704241A96B](https://basescan.org/address/0x13E867f55043302925971e88aB8faB704241A96B) |
 | MainFeeDistributor      | [0x5D49C8b8cc691533742602d6aB3127904959B7e3](https://basescan.org/address/0x5D49C8b8cc691533742602d6aB3127904959B7e3) |
 
