@@ -26,6 +26,18 @@ AccessRoleManager, bridgeable tokens, ...) are documented in their respective re
 | RewardMerkleDistributor | [0x13E867f55043302925971e88aB8faB704241A96B](https://basescan.org/address/0x13E867f55043302925971e88aB8faB704241A96B) |
 | MainFeeDistributor      | [0x5D49C8b8cc691533742602d6aB3127904959B7e3](https://basescan.org/address/0x5D49C8b8cc691533742602d6aB3127904959B7e3) |
 
+### Avalanche
+
+| Contract              | Explore                                                                                                               |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| SideChainFeeCollector | [0x7d2C6c944907Ead0BE1B6c84C9CFe3dB4D4907c5](https://snowtrace.io/address/0x7d2C6c944907Ead0BE1B6c84C9CFe3dB4D4907c5) |
+
+### HyperEVM
+
+| Contract              | Explore                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| SideChainFeeCollector | [0x2f77c2Fe829ECC1CC4FE891Ca05D121971908574](https://hyperevmscan.io/address/0x2f77c2Fe829ECC1CC4FE891Ca05D121971908574) |
+
 ## Testnet
 
 ### Sepolia
