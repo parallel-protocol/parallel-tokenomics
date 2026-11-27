@@ -10,9 +10,9 @@ export type ConfigData = {
   };
   tokens: {
     prl: Address;
-    par: Address;
+    par?: Address;
     weth: Address;
-    usdp: Address;
+    usdp?: Address;
   };
   rewardMerkleDistributor: {
     token: string;
@@ -30,7 +30,8 @@ export type ConfigData = {
     startPenaltyPercentage: Numeric;
     timeLockDuration: number;
   };
-  sprl2: {
+  // Legacy sPRL2, mainnet only.
+  sprl2?: {
     permit2: Address;
     feeReceiver: string;
     startPenaltyPercentage: Numeric;
@@ -42,7 +43,7 @@ export type ConfigData = {
     balancerBPT: Address;
     rewardsTokens: Address[];
   };
-  sprl2v2: {
+  sprl2v2?: {
     permit2: Address;
     feeReceiver: string;
     startPenaltyPercentage: Numeric;

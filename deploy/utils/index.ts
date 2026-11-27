@@ -16,7 +16,7 @@ export const getLzEidReceiver = (mainchain: string) => {
 export const getTokenAddressFromConfig = (token: string, config: ConfigData) => {
   if (!Object.keys(config.tokens).includes(token.toLowerCase())) throw new Error(`Token ${token} not found in config`);
   const tokenAddress = config.tokens[token.toLowerCase() as keyof typeof config.tokens];
-  if (!isAddressValid(tokenAddress)) throw new Error(`Invalid ${token} address: ${tokenAddress}`);
+  if (!tokenAddress || !isAddressValid(tokenAddress)) throw new Error(`Invalid ${token} address: ${tokenAddress}`);
   return tokenAddress;
 };
 

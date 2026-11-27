@@ -18,6 +18,11 @@ export default deployScript(
     if (!isAddressValid(accessManager)) throw new Error("Invalid access manager address");
 
     const sprl2Data = config.sprl2;
+    // The legacy sPRL2 only exists on mainnet: skip chains without its config instead of failing.
+    if (!sprl2Data) {
+      console.log(`No sprl2 config for ${name}, skipping ${contractName}`);
+      return;
+    }
     const prlToken = getTokenAddressFromConfig("prl", config);
     const wethToken = getTokenAddressFromConfig("weth", config);
 
@@ -41,20 +46,31 @@ export default deployScript(
       permit2,
     };
 
-    const contract = await deploy(contractName, {
-      account: deployer,
-      artifact: artifacts.sPRL2,
-      args: [
-        auraBPT,
-        feeReceiver,
-        accessManager,
-        BigInt(sprl2Data.startPenaltyPercentage),
-        BigInt(sprl2Data.timeLockDuration),
-        BPTConfigParams,
-      ],
-    });
+    // Never redeploy the live vault: rocketh redeploys on any bytecode or args change, and the legacy record, written
+    // by hardhat-deploy v1, has no `argsData`, so it always looks changed. Its config keeps the values it was deployed
+    // with, which the current code no longer accepts (a 60 second timelock, under the 1 day minimum).
+    const contract = await deploy(
+      contractName,
+      {
+        account: deployer,
+        artifact: artifacts.sPRL2,
+        args: [
+          auraBPT,
+          feeReceiver,
+          accessManager,
+          BigInt(sprl2Data.startPenaltyPercentage),
+          BigInt(sprl2Data.timeLockDuration),
+          BPTConfigParams,
+        ],
+      },
+      { skipIfAlreadyDeployed: true },
+    );
 
-    console.log(`Deployed ${contractName}, network: ${name}, address: ${contract.address}`);
+    console.log(
+      contract.newlyDeployed
+        ? `Deployed ${contractName}, network: ${name}, address: ${contract.address}`
+        : `${contractName} already deployed on ${name} at ${contract.address}, skipped`,
+    );
   },
   {
     tags: [contractName],
