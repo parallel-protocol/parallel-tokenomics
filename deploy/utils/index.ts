@@ -1,12 +1,6 @@
-import type { CallOptions } from "hardhat-deploy/types";
-import { ethers } from "ethers";
+import { isAddress, zeroAddress } from "viem";
 import { Address, ConfigData } from "./types";
 import { EndpointId } from "@layerzerolabs/lz-definitions";
-
-export const GAS: CallOptions = {
-  maxFeePerGas: "20000000000", // 20 gwei
-  maxPriorityFeePerGas: "1000000000",
-};
 
 export const getLzEidReceiver = (mainchain: string) => {
   if (mainchain === "sepolia") return EndpointId.SEPOLIA_V2_TESTNET;
@@ -14,6 +8,7 @@ export const getLzEidReceiver = (mainchain: string) => {
   if (mainchain === "mainnet") return EndpointId.ETHEREUM_V2_MAINNET;
   if (mainchain === "fantom") return EndpointId.FANTOM_V2_MAINNET;
   if (mainchain === "polygon") return EndpointId.POLYGON_V2_MAINNET;
+  if (mainchain === "base") return EndpointId.BASE_V2_MAINNET;
   throw new Error(`Unsupported lzEidReceiver: ${mainchain}`);
 };
 
@@ -21,7 +16,7 @@ export const getLzEidReceiver = (mainchain: string) => {
 export const getTokenAddressFromConfig = (token: string, config: ConfigData) => {
   if (!Object.keys(config.tokens).includes(token.toLowerCase())) throw new Error(`Token ${token} not found in config`);
   const tokenAddress = config.tokens[token.toLowerCase() as keyof typeof config.tokens];
-  if (!isAddressValid(tokenAddress)) throw new Error(`Invalid ${token} address: ${tokenAddress}`);
+  if (!tokenAddress || !isAddressValid(tokenAddress)) throw new Error(`Invalid ${token} address: ${tokenAddress}`);
   return tokenAddress;
 };
 
@@ -39,5 +34,5 @@ export const checkAddressValid = (address: Address, label: string) => {
 };
 
 export const isAddressValid = (address: string) => {
-  return ethers.utils.isAddress(address) && ethers.constants.AddressZero !== address;
+  return isAddress(address) && zeroAddress !== address;
 };
