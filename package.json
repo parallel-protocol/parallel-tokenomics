@@ -19,7 +19,7 @@
     "test:coverage": "forge coverage --ir-minimum",
     "test:coverage:report": "forge coverage --ir-minimum --report lcov && lcov --remove lcov.info -o lcov.info \"test/*\" && genhtml lcov.info -o coverage",
     "prepare": "husky",
-    "verify": "rocketh-verify etherscan"
+    "verify": "rocketh-verify etherscan --min-interval 1500"
   },
   "dependencies": {
     "@layerzerolabs/lz-evm-oapp-v2": "^3.0.14",
