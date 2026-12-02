@@ -8,6 +8,7 @@ export const getLzEidReceiver = (mainchain: string) => {
   if (mainchain === "mainnet") return EndpointId.ETHEREUM_V2_MAINNET;
   if (mainchain === "fantom") return EndpointId.FANTOM_V2_MAINNET;
   if (mainchain === "polygon") return EndpointId.POLYGON_V2_MAINNET;
+  if (mainchain === "base") return EndpointId.BASE_V2_MAINNET;
   throw new Error(`Unsupported lzEidReceiver: ${mainchain}`);
 };
 
@@ -15,7 +16,7 @@ export const getLzEidReceiver = (mainchain: string) => {
 export const getTokenAddressFromConfig = (token: string, config: ConfigData) => {
   if (!Object.keys(config.tokens).includes(token.toLowerCase())) throw new Error(`Token ${token} not found in config`);
   const tokenAddress = config.tokens[token.toLowerCase() as keyof typeof config.tokens];
-  if (!isAddressValid(tokenAddress)) throw new Error(`Invalid ${token} address: ${tokenAddress}`);
+  if (!tokenAddress || !isAddressValid(tokenAddress)) throw new Error(`Invalid ${token} address: ${tokenAddress}`);
   return tokenAddress;
 };
 

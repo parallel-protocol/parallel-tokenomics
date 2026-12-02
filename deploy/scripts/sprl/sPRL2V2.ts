@@ -18,6 +18,10 @@ export default deployScript(
     if (!isAddressValid(accessManager)) throw new Error("Invalid access manager address");
 
     const sprl2v2Data = config.sprl2v2;
+    if (!sprl2v2Data) {
+      console.log(`No sprl2v2 config for ${name}, skipping ${contractName}`);
+      return;
+    }
     const prlToken = getTokenAddressFromConfig("prl", config);
     const wethToken = getTokenAddressFromConfig("weth", config);
 
@@ -34,19 +38,29 @@ export default deployScript(
       permit2,
     };
 
-    const contract = await deploy(contractName, {
-      account: deployer,
-      artifact: artifacts.sPRL2V2,
-      args: [
-        feeReceiver,
-        accessManager,
-        BigInt(sprl2v2Data.startPenaltyPercentage),
-        BigInt(sprl2v2Data.timeLockDuration),
-        BPTConfigParams,
-      ],
-    });
+    // Never redeploy the live vault: rocketh redeploys on any bytecode or args change, which would leave the holders
+    // in the old one.
+    const contract = await deploy(
+      contractName,
+      {
+        account: deployer,
+        artifact: artifacts.sPRL2V2,
+        args: [
+          feeReceiver,
+          accessManager,
+          BigInt(sprl2v2Data.startPenaltyPercentage),
+          BigInt(sprl2v2Data.timeLockDuration),
+          BPTConfigParams,
+        ],
+      },
+      { skipIfAlreadyDeployed: true },
+    );
 
-    console.log(`Deployed ${contractName}, network: ${name}, address: ${contract.address}`);
+    console.log(
+      contract.newlyDeployed
+        ? `Deployed ${contractName}, network: ${name}, address: ${contract.address}`
+        : `${contractName} already deployed on ${name} at ${contract.address}, skipped`,
+    );
   },
   {
     tags: [contractName],
